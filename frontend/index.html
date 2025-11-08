@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Bank Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <i class="fas fa-seedling"></i>
+                <h1>Farmer Bank Management</h1>
+                <p>Manage farmers, crops, banking & policies</p>
+            </div>
+            <div class="auth-form">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Username</label>
+                        <input type="text" id="login-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <p class="auth-switch">
+                    Don't have an account? <a href="#" id="show-register">Register</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="auth-page" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-header">
+                <i class="fas fa-seedling"></i>
+                <h1>Create Account</h1>
+                <p>Join the Farmer Bank Management System</p>
+            </div>
+            <div class="auth-form">
+                <h2>Register</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Username</label>
+                        <input type="text" id="register-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="register-password" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user-tag"></i> Role</label>
+                        <select id="register-role" required>
+                            <option value="Viewer">Viewer</option>
+                            <option value="Officer">Officer</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </form>
+                <p class="auth-switch">
+                    Already have an account? <a href="#" id="show-login">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-seedling"></i>
+                <span>Farmer Bank</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" data-page="dashboard" class="nav-item active">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="#" data-page="farmers" class="nav-item">
+                    <i class="fas fa-users"></i> Farmers
+                </a>
+                <a href="#" data-page="banking" class="nav-item">
+                    <i class="fas fa-university"></i> Banking
+                </a>
+                <a href="#" data-page="crops" class="nav-item">
+                    <i class="fas fa-leaf"></i> Crops
+                </a>
+                <a href="#" data-page="policies" class="nav-item">
+                    <i class="fas fa-file-alt"></i> Policies
+                </a>
+                <a href="#" data-page="taxes" class="nav-item">
+                    <i class="fas fa-receipt"></i> Taxes
+                </a>
+                <a href="#" data-page="reports" class="nav-item">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </a>
+                <a href="#" data-page="notifications" class="nav-item">
+                    <i class="fas fa-bell"></i> Notifications
+                    <span class="badge" id="notification-badge">0</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <div class="user-name" id="sidebar-username">User</div>
+                        <div class="user-role" id="sidebar-role">Role</div>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <button class="icon-btn" id="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="header-notification-badge">0</span>
+                    </button>
+                    <div class="user-menu">
+                        <button class="user-menu-btn" id="user-menu-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="header-username">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown" style="display: none;">
+                            <a href="#" id="profile-link"><i class="fas fa-user"></i> Profile</a>
+                            <a href="#" id="settings-link"><i class="fas fa-cog"></i> Settings</a>
+                            <hr>
+                            <a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content" id="page-content">
+                <!-- Dashboard will be loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals will be injected here -->
+    <div id="modal-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
